@@ -69,12 +69,14 @@ Claude notices the moment you are in and carries on by itself, and the tab close
 Running headless? The same code comes back as scannable ASCII art in the tool output, and
 `node server/index.js --link` from the extension folder still works.
 
-**4 — Unlock sending — just ask Claude.** Out of the box every *reading* tool works for free:
-chats, search, contacts, groups, media downloads. Tools that send or change anything need an
-OtterBridge licence. Say *"sign in to OtterBridge"*: a page opens in your browser, you enter
-your email and the 6-digit code it sends you, and approve this computer. **New accounts get a
-14-day free trial of everything.** Say **"done"** and the sending tools appear without a
-restart.
+**4 — Unlock sending.** Out of the box every *reading* tool works for free: chats, search,
+contacts, groups, media downloads. Tools that send or change anything need an OtterBridge
+licence. As soon as WhatsApp is linked, Claude tells you whether this computer has one and,
+if it does not, offers to sign you in. Say yes (or *"sign in to OtterBridge"* any time): a page
+opens in your browser, you enter your email and the 6-digit code it sends you, and approve
+this computer. The page closes itself and Claude carries on, telling you which plan your
+account has. No need to say "done", and no restart. **New accounts get a 14-day free trial of
+everything**; an account you already have keeps its plan.
 
 Have a licence key instead (`OB-WA-XXXX-XXXX-XXXX-XXXX`)? Paste it into the extension's
 **Licence key** setting, or tell Claude *"activate licence key OB-WA-…"*. Keys are for
@@ -83,7 +85,7 @@ headless machines and for licences bought without an account.
 Ask Claude to run `whatsapp_license_status` at any time; it says what this computer is
 entitled to and until when. `whatsapp_license_sign_out` frees the seat for another machine.
 
-**4 — Try it:** ask Claude *"How many unread WhatsApp chats do I have?"*
+**5 — Try it:** ask Claude *"How many unread WhatsApp chats do I have?"*
 
 <details>
 <summary><b>First call is slow?</b></summary>
@@ -168,7 +170,7 @@ Add `"--read-only"` to `args` to expose only the reading tools; see [Options](#o
 
 ## What your AI can do
 
-**178 tools.** Everything returns JSON, except `whatsapp_view_media`, which hands your assistant the picture itself.
+**179 tools.** Everything returns JSON, except `whatsapp_view_media`, which hands your assistant the picture itself.
 
 | Area | What it covers |
 |---|---|
