@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "otterbridge-whatsapp-mcp",
   "display_name": "WhatsApp - OtterBridge",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Read and act on your WhatsApp from your AI assistant — 179 tools for chats, contacts, groups, channels and media, with human-like send pacing.",
   "long_description": "Connects the WhatsApp account you already use (via WhatsApp Web) and exposes 179 tools: read chats, contacts, groups and channels; send text, media, polls, locations and stickers; react, reply, edit, forward and manage groups.\n\nOutbound messages are paced to resemble human sending — a typing indicator sized to the message, randomised delays, per-chat cooldowns, and ceilings of 40/hour, 200/day and 5 new chats per hour.\n\nEvery tool carries MCP ToolAnnotations: 73 read-only tools your assistant can call freely, and 14 irreversible ones it is told to confirm with you first.\n\nUNOFFICIAL CLIENT. This drives WhatsApp Web in a headless browser. It is not affiliated with WhatsApp or Meta, using it may violate WhatsApp's terms, and accounts can be banned. Requires Chrome (or Chromium/Edge) installed, and linking a device by QR once.",
   "author": {
@@ -805,7 +805,7 @@
     },
     {
       "name": "whatsapp_license_activate",
-      "description": "Activate an OtterBridge licence key on this machine (keys look like OB-WA-XXXX-XXXX-XXXX-XXXX). For headless machines and CI, or when the user has been issued a key; most users should sign in with whatsapp_license_sign_in instead. Ask the user for the key — never guess one. The key can also be set once in the extension settings (\"Licence key\") or as the OTTERBRIDGE_LICENSE_KEY environment variable."
+      "description": "Add an OtterBridge licence key the user was given (keys look like OB-WA-XXXX-XXXX-XXXX-XXXX) to their OtterBridge account, so they have one identity rather than a key and an account. If this machine is signed in, the key is added at once and its plan becomes part of the account. If not, the key is kept and added the moment they sign in: this tool then tells you to call whatsapp_license_sign_in and whatsapp_license_wait. Only for a machine that cannot sign in (headless, CI), pass machine: true to bind the key to this machine instead. Ask the user for the key; never guess one."
     },
     {
       "name": "whatsapp_license_sign_out",

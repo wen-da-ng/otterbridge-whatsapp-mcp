@@ -78,9 +78,10 @@ this computer. The page closes itself and Claude carries on, telling you which p
 account has. No need to say "done", and no restart. **New accounts get a 14-day free trial of
 everything**; an account you already have keeps its plan.
 
-Have a licence key instead (`OB-WA-XXXX-XXXX-XXXX-XXXX`)? Paste it into the extension's
-**Licence key** setting, or tell Claude *"activate licence key OB-WA-…"*. Keys are for
-headless machines and for licences bought without an account.
+Given a licence key (`OB-WA-XXXX-XXXX-XXXX-XXXX`)? Tell Claude *"add licence key OB-WA-…"*.
+It goes into your OtterBridge account, signing you in first if needed, so you only ever have
+one sign-in. On a headless machine with no browser, put the key in the extension's
+**Licence key** setting instead; it then licenses that machine on its own.
 
 Ask Claude to run `whatsapp_license_status` at any time; it says what this computer is
 entitled to and until when. `whatsapp_license_sign_out` frees the seat for another machine.
