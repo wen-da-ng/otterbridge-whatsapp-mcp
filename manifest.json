@@ -2,9 +2,9 @@
   "manifest_version": "0.2",
   "name": "otterbridge-whatsapp-mcp",
   "display_name": "WhatsApp - OtterBridge",
-  "version": "1.5.0",
-  "description": "Read and act on your WhatsApp from your AI assistant — 179 tools for chats, contacts, groups, channels and media, with human-like send pacing.",
-  "long_description": "Connects the WhatsApp account you already use (via WhatsApp Web) and exposes 179 tools: read chats, contacts, groups and channels; send text, media, polls, locations and stickers; react, reply, edit, forward and manage groups.\n\nOutbound messages are paced to resemble human sending — a typing indicator sized to the message, randomised delays, per-chat cooldowns, and ceilings of 40/hour, 200/day and 5 new chats per hour.\n\nEvery tool carries MCP ToolAnnotations: 73 read-only tools your assistant can call freely, and 14 irreversible ones it is told to confirm with you first.\n\nUNOFFICIAL CLIENT. This drives WhatsApp Web in a headless browser. It is not affiliated with WhatsApp or Meta, using it may violate WhatsApp's terms, and accounts can be banned. Requires Chrome (or Chromium/Edge) installed, and linking a device by QR once.",
+  "version": "1.6.0",
+  "description": "Read and act on your WhatsApp from your AI assistant — 181 tools for chats, contacts, groups, channels and media, with human-like send pacing.",
+  "long_description": "Connects the WhatsApp account you already use (via WhatsApp Web) and exposes 181 tools: read chats, contacts, groups and channels; send text, media, polls, locations and stickers; react, reply, edit, forward and manage groups.\n\nOutbound messages are paced to resemble human sending — a typing indicator sized to the message, randomised delays, per-chat cooldowns, and ceilings of 40/hour, 200/day and 5 new chats per hour.\n\nEvery tool carries MCP ToolAnnotations: 74 read-only tools your assistant can call freely, and 14 irreversible ones it is told to confirm with you first.\n\nUNOFFICIAL CLIENT. This drives WhatsApp Web in a headless browser. It is not affiliated with WhatsApp or Meta, using it may violate WhatsApp's terms, and accounts can be banned. Requires Chrome (or Chromium/Edge) installed, and linking a device by QR once.",
   "author": {
     "name": "wen-da-ng",
     "email": "lenus.ng.wen.da@gmail.com"
@@ -41,6 +41,7 @@
         "CHROME_PATH": "${user_config.chrome_path}",
         "WA_DATA_PATH": "${user_config.data_path}",
         "WA_ALLOW_BULK_SENDING": "${user_config.allow_bulk_sending}",
+        "WA_SINGLE_ACCOUNT": "${user_config.single_account}",
         "OTTERBRIDGE_LICENSE_KEY": "${user_config.license_key}"
       }
     }
@@ -49,7 +50,7 @@
     "session_name": {
       "type": "string",
       "title": "Session name",
-      "description": "Names the linked device and its local session folder. Change it to run a second account.",
+      "description": "The WhatsApp account the server starts on. You can add and switch accounts by asking your assistant (for example \"switch to my work WhatsApp\"); this only decides which one comes first.",
       "default": "claude",
       "required": false
     },
@@ -79,6 +80,13 @@
       "type": "boolean",
       "title": "Allow automated & bulk sending",
       "description": "Turn on only to run an automated service, such as a customer-service bot, or to message many people. Bulk-looking sends are then never held for confirmation and the hourly and daily limits are lifted; messages are still paced. Sending the same or similar messages to many people is the pattern WhatsApp bans accounts for, sometimes permanently. By turning this on you accept that risk and are responsible for following WhatsApp's terms and anti-spam rules.",
+      "default": false,
+      "required": false
+    },
+    "single_account": {
+      "type": "boolean",
+      "title": "Lock to one account",
+      "description": "Turn on to keep this server on the Session name account only: your assistant can then neither list nor switch to other WhatsApp accounts on this computer.",
       "default": false,
       "required": false
     }
@@ -773,7 +781,15 @@
     },
     {
       "name": "whatsapp_link_reset",
-      "description": "Forget the stored sign-in: deletes this machine's saved WhatsApp session so the next whatsapp_link_start produces a fresh QR. Use it when the stored session is broken or expired, or to link a different phone number. The device may stay listed under Linked Devices on the phone until WhatsApp expires it — remove it there too for a clean break. Ask the user before calling this. [DESTRUCTIVE — cannot be undone]"
+      "description": "Forget the stored sign-in: deletes this machine's saved WhatsApp session so the next whatsapp_link_start produces a fresh QR. Use it when the stored session is broken or expired, or to link a different phone number. The device may stay listed under Linked Devices on the phone until WhatsApp expires it — remove it there too for a clean break. Resets the active account unless `account` names another one. Ask the user before calling this. [DESTRUCTIVE — cannot be undone]"
+    },
+    {
+      "name": "whatsapp_accounts",
+      "description": "List the WhatsApp accounts on this machine and which one is active. Everything the other WhatsApp tools do happens on the active account. Each account shows its number and name when known. Switch with whatsapp_use_account. [Read-only.]"
+    },
+    {
+      "name": "whatsapp_use_account",
+      "description": "Switch the server to another WhatsApp account, by its name in whatsapp_accounts. Every WhatsApp tool then acts on that account until the next switch. A name that does not exist yet adds a new account, which then needs signing in (whatsapp_link_start) with the phone for that number. Only switch when the user asks for another account, and tell them which account you are on afterwards. Takes a few seconds: the other account's browser closes and this one starts. A pending whatsapp_wait_for_messages is cancelled."
     },
     {
       "name": "whatsapp_pacing_status",
