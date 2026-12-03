@@ -171,28 +171,22 @@ Add `"--read-only"` to `args` to expose only the reading tools; see [Options](#o
 
 ## More than one WhatsApp account
 
-One server can hold several WhatsApp accounts, with one active at a time. Ask Claude:
+You can sign in several WhatsApp accounts and use them at the same time, for example one Claude
+session for your work number and another for your personal one. Tell each session which account
+it is for:
 
-> *"Switch to my work WhatsApp."* · *"Add another WhatsApp account called personal."* ·
+> *"Add a WhatsApp account called work and sign in."* · *"In this session, use my personal WhatsApp."* ·
 > *"Which WhatsApp accounts do I have?"*
 
-Claude lists the accounts with `whatsapp_accounts` and switches with
-`whatsapp_use_account`. A new name adds an account: scan its QR with the phone for that
-number. Everything else then acts on the account you switched to, and every message
-Claude sends says which account it came from. A switch takes a few seconds, because the
-other account's browser closes and this one starts.
+- **Each session stays on its own account.** If Claude is not sure which one you mean, it asks
+  instead of guessing, and every message it sends says which account it came from.
+- **Each account has its own sending limits.**
+- **One OtterBridge sign-in covers this computer**: every account and every session.
+- Each open account uses its own hidden Chrome, a few hundred MB of memory.
 
-- **One account at a time.** An account you have switched away from is closed, so Claude
-  is not told about messages arriving there until you switch back. The messages are not
-  lost; they are in the chat as usual.
-- **Each account has its own sending limits.** Switching does not reset them.
-- **One licence covers every account** on this computer.
-- The **Session name** setting (`WA_CLIENT_ID`) is the account the server starts on. It
-  starts there every time, and does not remember the last switch.
-
-**Watching two accounts at once** (for example, a customer-service bot on two numbers)
-needs one server per account. In Claude Code, put a `.mcp.json` in each project folder
-with a different session name, and lock each server to its account:
+To make sure a session can only ever reach one account, run a separate server for it with
+`WA_CLIENT_ID` set to the account's name and `WA_SINGLE_ACCOUNT=true`. In Claude Code, that goes in
+the project's `.mcp.json`:
 
 ```json
 {
@@ -206,11 +200,6 @@ with a different session name, and lock each server to its account:
 }
 ```
 
-A Claude Code session opened in that folder can then reach only the `work` account. If
-you also installed the plugin, turn it off for these projects, or each session will see two
-WhatsApp servers. Each server starts its own headless Chrome, which uses a few hundred MB
-of memory.
-
 ## What your AI can do
 
 **181 tools.** Everything returns JSON, except `whatsapp_view_media`, which hands your assistant the picture itself.
@@ -223,7 +212,7 @@ of memory.
 | **Contacts** | Look up, resolve numbers to WhatsApp ids, check registration, profile pictures, About text, shared groups, block/unblock |
 | **Groups** | Create, list, membership, promote/demote admins, rename, description, picture, invite links, join requests, admin-only settings |
 | **Channels** | Create, search the directory, subscribe, post, read, manage admins |
-| **Sign-in & accounts** | Open a branded sign-in page with a self-refreshing QR, check status, reset a broken session, list and switch between several WhatsApp accounts |
+| **Sign-in & accounts** | Open a branded sign-in page with a self-refreshing QR, check status, reset a broken session, use several WhatsApp accounts at once |
 | **Diagnostics** | Version drift, per-chat health sweep, patch verification — for when WhatsApp ships a breaking update |
 
 Ask in plain English: *"Summarise the last 30 messages in the Vege Box Orders group"*,
@@ -302,7 +291,7 @@ that matters. The short version:
 - **`logout` is not exposed** by default; it destroys the session. `--allow-logout` enables it.
 - **Everything is local.** Claude ⇄ a local Node process ⇄ your local Chrome ⇄ WhatsApp.
   Nothing is exposed to the network.
-- **One process per account at a time.** Chrome locks the profile directory, so an account open in one server cannot be switched to in another until that one lets go.
+- **One process per account at a time.** Chrome locks the profile directory, so an account open in one server cannot be opened in another until that one closes.
 
 ## Options
 
@@ -314,8 +303,8 @@ that matters. The short version:
 | `--read-only` | Disable every write — read and search only |
 | `--no-humanize` | Disable send pacing (not recommended) |
 | `--allow-logout` | Expose `logout` |
-| `WA_CLIENT_ID=name` | The account the server starts on (see [More than one WhatsApp account](#more-than-one-whatsapp-account)). In Claude Desktop this is the **Session name** setting |
-| `--single-account` / `WA_SINGLE_ACCOUNT=true` | Lock the server to that one account: no listing or switching. In Claude Desktop this is **Lock to one account** |
+| `WA_CLIENT_ID=name` | The name of your first WhatsApp account (see [More than one WhatsApp account](#more-than-one-whatsapp-account)). In Claude Desktop this is the **Session name** setting |
+| `--single-account` / `WA_SINGLE_ACCOUNT=true` | Lock the server to that one account. In Claude Desktop this is **Lock to one account** |
 | `CHROME_PATH=…` | Point at a specific browser if auto-detection fails |
 | `WA_ALLOW_BULK_SENDING=true` | Standing consent to automated & bulk sending: nothing is held for confirmation and the volume limits are lifted. You accept the risk to the account |
 

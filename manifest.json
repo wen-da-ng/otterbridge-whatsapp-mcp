@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "otterbridge-whatsapp-mcp",
   "display_name": "WhatsApp - OtterBridge",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Read and act on your WhatsApp from your AI assistant — 181 tools for chats, contacts, groups, channels and media, with human-like send pacing.",
   "long_description": "Connects the WhatsApp account you already use (via WhatsApp Web) and exposes 181 tools: read chats, contacts, groups and channels; send text, media, polls, locations and stickers; react, reply, edit, forward and manage groups.\n\nOutbound messages are paced to resemble human sending — a typing indicator sized to the message, randomised delays, per-chat cooldowns, and ceilings of 40/hour, 200/day and 5 new chats per hour.\n\nEvery tool carries MCP ToolAnnotations: 74 read-only tools your assistant can call freely, and 14 irreversible ones it is told to confirm with you first.\n\nUNOFFICIAL CLIENT. This drives WhatsApp Web in a headless browser. It is not affiliated with WhatsApp or Meta, using it may violate WhatsApp's terms, and accounts can be banned. Requires Chrome (or Chromium/Edge) installed, and linking a device by QR once.",
   "author": {
@@ -50,7 +50,7 @@
     "session_name": {
       "type": "string",
       "title": "Session name",
-      "description": "The WhatsApp account the server starts on. You can add and switch accounts by asking your assistant (for example \"switch to my work WhatsApp\"); this only decides which one comes first.",
+      "description": "The name of your first WhatsApp account. You can add more by asking your assistant, and use them at the same time.",
       "default": "claude",
       "required": false
     },
@@ -86,7 +86,7 @@
     "single_account": {
       "type": "boolean",
       "title": "Lock to one account",
-      "description": "Turn on to keep this server on the Session name account only: your assistant can then neither list nor switch to other WhatsApp accounts on this computer.",
+      "description": "Turn on to keep this server on the Session name account only: your assistant can then not use any other WhatsApp account on this computer.",
       "default": false,
       "required": false
     }
@@ -781,15 +781,15 @@
     },
     {
       "name": "whatsapp_link_reset",
-      "description": "Forget the stored sign-in: deletes this machine's saved WhatsApp session so the next whatsapp_link_start produces a fresh QR. Use it when the stored session is broken or expired, or to link a different phone number. The device may stay listed under Linked Devices on the phone until WhatsApp expires it — remove it there too for a clean break. Resets the active account unless `account` names another one. Ask the user before calling this. [DESTRUCTIVE — cannot be undone]"
+      "description": "Forget the stored sign-in: deletes this machine's saved WhatsApp session so the next whatsapp_link_start produces a fresh QR. Use it when the stored session is broken or expired, or to link a different phone number. The device may stay listed under Linked Devices on the phone until WhatsApp expires it — remove it there too for a clean break. Only the one account is affected. Ask the user before calling this. [DESTRUCTIVE — cannot be undone]"
     },
     {
       "name": "whatsapp_accounts",
-      "description": "List the WhatsApp accounts on this machine and which one is active. Everything the other WhatsApp tools do happens on the active account. Each account shows its number and name when known. Switch with whatsapp_use_account. [Read-only.]"
+      "description": "List the WhatsApp accounts on this machine, with their numbers and names when known. Several can be used at the same time; say which one with `account` on each call. [Read-only.]"
     },
     {
       "name": "whatsapp_use_account",
-      "description": "Switch the server to another WhatsApp account, by its name in whatsapp_accounts. Every WhatsApp tool then acts on that account until the next switch. A name that does not exist yet adds a new account, which then needs signing in (whatsapp_link_start) with the phone for that number. Only switch when the user asks for another account, and tell them which account you are on afterwards. Takes a few seconds: the other account's browser closes and this one starts. A pending whatsapp_wait_for_messages is cancelled."
+      "description": "Open one of the WhatsApp accounts in whatsapp_accounts, or add one by giving a new name (it then needs signing in with whatsapp_link_start and the phone for that number). Other accounts keep working and nothing switches: afterwards, pass `account` with this name on every WhatsApp call in this conversation. Takes a few seconds."
     },
     {
       "name": "whatsapp_pacing_status",
